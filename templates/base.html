@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}NetSentinel{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Top bar -->
+    <header class="topbar">
+        <div class="brand">
+            Net<span>Sentinel</span>
+        </div>
+
+        <div class="version">
+            v0.1.0
+        </div>
+    </header>
+
+    <div class="app-layout">
+
+        <!-- Left sidebar -->
+        <aside class="sidebar">
+
+            <div class="navigation">
+
+                <h3 class="section-title">WORKSPACE</h3>
+
+                <nav>
+                    <a href="/">Dashboard</a>
+                    <a href="/network-map">Network Map</a>
+                    <a href="/devices">Devices</a>
+                    <a href="/discovery">Discovery</a>
+                    <a href="/monitoring">Monitoring</a>
+                    <a href="/alerts">Alerts</a>
+                    <a href="/settings">Settings</a>
+                </nav>
+
+            </div>
+
+            <!-- SNMP Catalog -->
+            <section class="snmp-catalog">
+
+                <h3 class="section-title">SNMP CATALOG</h3>
+
+                <input type="search"
+                       id="catalog-search"
+                       placeholder="Search metrics...">
+
+                <div class="catalog-categories">
+                    <button>System Information</button>
+                    <button>CPU &amp; Memory</button>
+                    <button>Interfaces</button>
+                    <button>Network Traffic</button>
+                    <button>Security</button>
+                    <button>Hardware</button>
+                    <button>Custom OIDs</button>
+                </div>
+
+            </section>
+
+            <!-- Bottom status -->
+            <div class="sidebar-footer">
+                <span class="status-dot"></span>
+                Local workspace
+            </div>
+
+        </aside>
+
+        <!-- Main workspace -->
+        <main class="workspace">
+
+            {% block content %}
+            {% endblock %}
+
+        </main>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>
