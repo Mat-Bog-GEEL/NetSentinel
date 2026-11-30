@@ -1,0 +1,119 @@
+
+{% extends "global_base.html" %}
+
+{% block title %}
+Global Dashboard | NetSentinel
+{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+
+    <h1>Welcome back, {{ username }}</h1>
+
+    <p>Overview of your managed networks.</p>
+
+</div>
+
+
+<div class="dashboard-section-header">
+
+    <h2>Managed Networks</h2>
+
+    <button class="customize-button">
+        ⚙ Customize
+    </button>
+
+</div>
+
+<div class="site-grid">
+
+    {% for site_id, site in sites.items() %}
+
+    <a class="site-card"
+       href="{{ url_for('site_page',
+                        site_id=site_id,
+                        page='dashboard') }}">
+
+        <div class="site-card-header">
+
+            <span>Site {{ site_id }}</span>
+
+            {% if site.uplinks_online == site.uplinks %}
+                <span class="health-online">Healthy</span>
+            {% else %}
+                <span class="health-warning">Degraded</span>
+            {% endif %}
+
+        </div>
+
+        <h2>{{ site.name }}</h2>
+
+        <div class="site-statistics">
+
+            <div>
+                <span>Devices</span>
+                <strong>{{ site.devices }}</strong>
+            </div>
+
+            <div>
+                <span>Uplinks</span>
+                <strong>
+                    {{ site.uplinks_online }}/{{ site.uplinks }}
+                </strong>
+            </div>
+
+        </div>
+
+        <div class="site-traffic">
+
+            <span class="traffic-rx">
+                ↓ {{ site.rx }} Mbps
+            </span>
+
+            <span class="traffic-tx">
+                ↑ {{ site.tx }} Mbps
+            </span>
+
+        </div>
+
+        <div class="site-card-footer">
+            Open site dashboard →
+        </div>
+
+    </a>
+
+        {% endfor %}
+
+    {% if sites|length > 1 %}
+
+    <a class="site-card action-card"
+       href="{{ url_for('inter_site_topology') }}">
+
+        <div class="action-icon">◎</div>
+
+        <h2>Inter-Site Topology</h2>
+
+        <p>Connections between your networks.</p>
+
+        <span class="action-link">
+            Open topology →
+        </span>
+
+    </a>
+
+    {% endif %}
+
+    <button class="site-card action-card add-site-card">
+
+        <div class="action-icon">+</div>
+
+        <h2>Add new site</h2>
+
+        <p>Add a network to your workspace.</p>
+
+    </button>
+
+</div>
+
+{% endblock %}
